@@ -1,7 +1,7 @@
 {
-  "title": "My H1 Chemistry Project",
+  "title": "My Project Pages",
   "description": "Select a page below.",
   "links": [
-    { "name": "Chemical Equilibrium", "url": "ChemicalEquilibrium.html", "description": "H1 Chemistry", "newTab": true }
+    { "name": "ChemicalEquilibrium", "url": "ChemicalEquilibrium.html", "description": "An exploratory attempt", "newTab": true }
   ]
 }
