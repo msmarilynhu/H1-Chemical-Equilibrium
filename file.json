@@ -1,9 +1,8 @@
 {
-  "title": "My Project Pages",
+  "title": "H1 Chemistry Pages",
   "description": "Select a page below.",
   "links": [
-    { "name": "Page One", "url": "page1.html", "description": "Short note about page one", "newTab": false },
-    { "name": "Page Two", "url": "page2.html", "description": "Short note about page two", "newTab": false },
-    { "name": "External Site", "url": "https://example.org", "description": "Opens in a new tab", "newTab": true }
+    { "name": "Chemical Equilibrium", "url": "page1.html", "Chemical Equilibrium.html": "Short note about page one", "All about Equilibrium": false },
+    { "name": "Periodicity", "url": "page2.html", "periodicity.html": "Short note about page two", "All about Periodicity": false },
   ]
 }
