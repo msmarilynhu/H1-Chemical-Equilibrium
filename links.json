@@ -2,7 +2,7 @@
   "title": "H1 Chemistry Pages",
   "description": "Select a page below.",
   "links": [
-    { "name": "Chemical Equilibrium", "url": "Chemical Equilibrium.html": "All about Equilibrium": false },
-    { "name": "Periodicity", "url": "periodicity.html": "All about Periodicity": false },
+    { "name": "Chemical Equilibrium", "url": "Chemical Equilibrium.html", "new tab": false },
+    { "name": "Periodicity", "url": "periodicity.html", "new tab": false },
   ]
 }
