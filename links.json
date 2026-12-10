@@ -3,6 +3,5 @@
   "description": "Select a page below.",
   "links": [
     { "name": "ChemicalEquilibrium", "url": "ChemicalEquilibrium.html", "description": "H1 Chemistry", "newTab": true }
-    { "name": "Periodicity", "url": "periodicity.html", "description": "H1 Chemistry", "newTab": true }
   ]
 }
