@@ -1,0 +1,517 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H1 Chemistry (8873): Chemical Equilibrium</title><style>
+:root{--bg:#f4f8fb;--ink:#14263a;--teal:#0f8b8d;--teal-d:#0a6163;--coral:#e4572e;--gold:#f2b134;--card:#fff;--line:#d5e1ea;--ok:#1e9e5a;--bad:#d33f3f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:20px;line-height:1.55}
+header{background:linear-gradient(120deg,#0a3d52,#0f8b8d);color:#fff;padding:22px 28px}
+header h1{margin:0;font-size:2rem}header p{margin:4px 0 0;opacity:.9;font-size:1rem}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px}
+nav button{font:inherit;font-size:.85rem;font-weight:600;border:2px solid transparent;background:#eef4f8;color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+nav button.on{background:var(--teal);color:#fff}
+nav button:hover{border-color:var(--teal)}
+main{max-width:1150px;margin:0 auto;padding:22px 18px 80px}
+section.tab{display:none;animation:fade .35s}section.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+h2{font-size:1.7rem;margin:.2em 0 .5em;color:var(--teal-d)}h3{margin:.2em 0 .4em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0;box-shadow:0 2px 8px rgba(10,60,80,.06)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.kw{background:#fff3cf;border-bottom:2px dotted var(--gold);cursor:help;font-weight:600;padding:0 2px;border-radius:3px}
+.eq{font-family:Cambria,"Times New Roman",serif;font-size:1.35rem;background:#eef6f7;border-left:5px solid var(--teal);padding:10px 16px;border-radius:6px;margin:10px 0;overflow-x:auto}
+.learn{background:#fff8e6;border:2px solid var(--gold);border-radius:12px;padding:12px 18px;margin:14px 0}
+.learn b.t{display:block;color:#8a5a00;margin-bottom:4px}
+.learn li{margin:3px 0}
+.btn{font:inherit;font-size:.9rem;font-weight:600;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:9px 18px;cursor:pointer;margin:3px}
+.btn.alt{background:var(--coral)}.btn.ghost{background:#e3edf3;color:var(--ink)}
+.btn:hover{filter:brightness(1.1)}
+.pill{display:inline-block;padding:2px 12px;border-radius:999px;font-size:.8rem;font-weight:700;background:#dff3f3;color:var(--teal-d)}
+canvas{display:block;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.bar{height:34px;border-radius:8px;display:flex;overflow:hidden;border:1px solid var(--line);font-size:.85rem;font-weight:700;color:#fff}
+.bar div{display:flex;align-items:center;justify-content:center;transition:width .4s;white-space:nowrap;overflow:hidden}
+.tip{position:fixed;z-index:50;max-width:320px;background:#14263a;color:#fff;padding:10px 14px;border-radius:10px;font-size:.85rem;pointer-events:none;display:none}
+.fb{font-weight:700;margin-top:8px}.good{color:var(--ok)}.badc{color:var(--bad)}
+table.t{border-collapse:collapse;width:100%;font-size:.9rem}table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:center}table.t th{background:#e3f1f1}
+@media(max-width:700px){body{font-size:17px}header h1{font-size:1.5rem}}
+@media(min-width:1500px){body{font-size:23px}main{max-width:1350px}}
+.lg{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid;vertical-align:-2px}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><style>.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ckey{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin:4px 0 8px;font-weight:600}.ckey span.i{display:inline-flex;align-items:center;gap:8px}table.t tr.ir{display:none}table.t tr.chg td{background:#ffe3d6}table.t tr.chg td.l{color:#c2410c}table.t td.l{text-align:left;font-weight:700}.katex{font-size:1.1em}.eq .katex{font-size:1.25em}.bar .katex,.btn .katex{font-size:1em}</style><style>.ytc{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;min-height:200px;padding:18px;border-radius:12px;background:#10243a;color:#fff;text-align:center}
+.ytc a{display:inline-block;background:#c4302b;color:#fff;font-weight:700;font-size:1.1em;padding:12px 22px;border-radius:999px;text-decoration:none}
+.ytc a:hover{background:#a52420}.ytc small{opacity:.85}</style></head><body>
+<header><h1>⚖️ Chemical Equilibrium</h1><p>H1 Chemistry (8873) · Interactive summary with examples and keywords · hover or tap the <span class="kw">highlighted words</span> for definitions</p></header>
+<nav id="nav"></nav><main>
+<section class="tab" id="t1" data-title="1 · Dynamic equilibrium">
+<h2>1. What is dynamic equilibrium?</h2>
+<div class="card"><div class="grid" style="align-items:start">
+<div><p>A <span class="kw" data-k="reversible reaction">reversible reaction</span> can go both ways: reactants → products (forward) and products → reactants (reverse). In a <span class="kw" data-k="closed system">closed system</span> it reaches <span class="kw" data-k="dynamic equilibrium">dynamic equilibrium</span> when:</p>
+<ul><li>the <b>rate of forward reaction = rate of reverse reaction</b></li><li>the <b>concentrations stay constant</b> (macroscopic properties such as colour do not change)</li><li>reactions have <b>not stopped</b>: that is why it is called <i>dynamic</i></li></ul>
+<div class="eq">$\ce{N2O4(g) <=> 2NO2(g)}$</div>
+<div class="ckey"><span class="i"><span class="lg" style="background:#b8c7d1;border-color:#5b7385"></span> $\ce{N2O4(g)}$: colourless</span><span class="i"><span class="lg" style="background:#8b4513;border-color:#5a2d0c"></span> $\ce{NO2(g)}$: brown</span></div></div>
+<div><div class="vid"><div class="ytc"><div style="font-size:2.2em">▶</div><a href="https://www.youtube.com/watch?v=TdlwI4hlEPs" target="_blank" rel="noopener noreferrer">Watch on YouTube (opens a new tab)</a><small>Embedded playback is blocked when the file is opened locally (Error 153).</small></div></div>
+<p style="font-size:.8em;margin:6px 0 0">Video: the $\ce{NO2}$/$\ce{N2O4}$ equilibrium (needs internet). Preview it before class to check that it suits your lesson.</p></div></div></div>
+<div class="card"><h3>▶ Particle simulation: $\ce{N2O4(g) <=> 2NO2(g)}$</h3>
+<p style="margin:0 0 6px">The rate of each reaction depends on how many particles of its reactant are present. The simulation does not model individual collisions: the conversions per second are shown by the arrows and graphs. It stops 10 s after equilibrium is established.</p>
+<canvas id="c1" width="900" height="360"></canvas>
+<div class="grid" style="margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))"><canvas id="c1g" width="600" height="400"></canvas><canvas id="c1h" width="600" height="400"></canvas></div>
+<div style="margin-top:6px"><button class="btn" onclick="sim1Start()">▶ Start / restart</button><button class="btn ghost" id="pbtn" onclick="sim1Pause()">⏸ Pause</button> <span id="s1msg" class="pill">starting…</span></div>
+<div class="grid" style="margin-top:10px">
+<div class="card" style="margin:0"><b>① Starting amounts</b> (then press Start)
+<div>$\ce{N2O4}$: <b id="iAv">20</b> particles</div><input type="range" id="iA" min="0" max="30" step="1" value="20">
+<div>$\ce{NO2}$: <b id="iBv">0</b> particles</div><input type="range" id="iB" min="0" max="60" step="2" value="0"></div>
+<div class="card" style="margin:0"><b>② Change concentration while running</b> (volume fixed, so particles ∝ concentration)
+<div>$[\ce{N2O4}]$: <b id="lAv">0</b> particles</div><input type="range" id="lA" min="0" max="30" step="1" value="0">
+<div>$[\ce{NO2}]$: <b id="lBv">0</b> particles</div><input type="range" id="lB" min="0" max="60" step="1" value="0"></div></div>
+<p><i>Try:</i> start with only $\ce{N2O4}$ and watch the rates meet while the concentrations level off. After the simulation stops, drag a live slider: it restarts, the rates separate, and a new equilibrium forms.</p></div>
+<div class="learn"><b class="t">💡 Learning points</b><ul><li><b>Key concept:</b> equilibrium = equal <i>rates</i>, not equal concentrations. In the graphs the rates become equal while the concentrations level off at <i>different</i> values.</li><li><b>Common mistake:</b> saying “the reaction has stopped”. Particles keep converting both ways at the same rate, so the counts only fluctuate slightly.</li><li><b>Link:</b> the amounts at equilibrium decide the position of equilibrium and the value of $K_c$ (next sections).</li></ul></div></section>
+<section class="tab" id="t2" data-title="2 · $K_c$ expression">
+<h2>2. The equilibrium constant, $K_c$</h2>
+<div class="card"><p>For $a\mathrm{A} + b\mathrm{B} \rightleftharpoons c\mathrm{C} + d\mathrm{D}$ at a fixed temperature:</p>
+<div class="eq">$K_c = \dfrac{[\mathrm{C}]^{c}[\mathrm{D}]^{d}}{[\mathrm{A}]^{a}[\mathrm{B}]^{b}}$</div>
+<ul><li>[ ] = <b>equilibrium</b> concentration in $\mathrm{mol\ dm^{-3}}$.</li><li>Products on top, reactants below; each raised to its coefficient.</li><li>Only species whose concentration can change are included: <b>pure solids (s)</b> are left out. Liquids mixed in one phase, and (g) and (aq) species, are included.</li><li>Units depend on the equation. Substitute the units and simplify.</li><li>$K_c$ is <b>only changed by temperature</b>.</li></ul></div>
+<div class="card"><h3>🔧 Build the expression: choose a reaction</h3>
+<div id="kcbtns"></div><div class="eq" id="kcexp">Pick a reaction above.</div><div id="kcunit"></div></div>
+<div class="learn"><b class="t">💡 Learning points</b><ul><li><b>Key concept:</b> use <i>equilibrium</i> concentrations, with coefficients as powers.</li><li><b>Common mistake:</b> putting reactants on top, or forgetting to work out the units (some $K_c$ have none!).</li><li><b>Link:</b> a large $K_c$ means the position lies to the right (see section 3).</li></ul></div></section><section class="tab" id="t3" data-title="3 · Position & $K_c$">
+<h2>3. Position of equilibrium and how it links to $K_c$</h2>
+<div class="card"><p>The <span class="kw" data-k="position of equilibrium">position of equilibrium</span> describes the <b>relative amounts of reactants and products</b> once equilibrium is reached.</p>
+<div class="grid"><div class="card" style="margin:0"><b>Lies to the right</b><br>more products than reactants → <b>large $K_c$</b> ($\gg 1$)</div><div class="card" style="margin:0"><b>Lies to the left</b><br>more reactants than products → <b>small $K_c$</b> ($\ll 1$)</div><div class="card" style="margin:0"><b>$K_c$ around 1</b><br>significant amounts of both</div></div></div>
+<div class="card"><h3>🎚 $K_c$-to-position slider</h3>
+<p>For $\ce{A <=> B}$, drag to change $K_c$ (log scale) and watch the equilibrium mixture.</p>
+<input type="range" id="kcs" min="-3" max="3" step="0.1" value="0" oninput="kcPos()">
+<p>$K_c$ = <b id="kcv">1</b></p>
+<div class="bar"><div id="bA" style="background:#e4572e">A (reactant)</div><div id="bB" style="background:#0f8b8d">B (product)</div></div>
+<p id="kcmsg" class="fb"></p></div>
+<div class="card"><h3>What changes $K_c$ and what does not?</h3>
+<p>Sort each change for an equilibrium mixture. Tap a change, then choose an outcome.</p>
+<div id="sortq"></div><div id="sortfb" class="fb"></div></div>
+<div class="card"><b>Two misconceptions</b><ul><li>$K_c$ tells you <i>where</i> equilibrium lies, <b>not how fast</b> it is reached.</li><li>The position can shift <b>without</b> $K_c$ changing. Only <b>temperature</b> changes $K_c$.</li></ul></div>
+<div class="learn"><b class="t">💡 Learning points</b><ul><li><b>Key concept:</b> large $K_c$ → right; small $K_c$ → left.</li><li><b>Common mistake:</b> thinking any shift in position changes $K_c$.</li><li><b>Link:</b> temperature change shifts position <i>and</i> changes $K_c$; concentration and pressure shift position only; a catalyst does neither.</li></ul></div></section><section class="tab" id="t4" data-title="4 · Worked $K_c$ / ICE">
+<h2>4. Worked examples: $K_c$ and ICE tables</h2>
+<p>Use an <span class="kw" data-k="ICE table">ICE table</span> (Initial, Change, Equilibrium). Change values follow the <b>mole ratio</b> in the equation. Click “Reveal next step”.</p>
+<div id="ex"></div></section><section class="tab" id="t5" data-title="5 · Le Chatelier simulator">
+<h2>5. Le Chatelier's principle simulator</h2>
+<div class="card"><p><span class="kw" data-k="Le Chatelier's principle">Le Chatelier's principle</span>: when a change is made to a system at equilibrium, the position shifts to <b>oppose</b> the change. Choose a system, then move the sliders.</p>
+<div><button class="btn" id="sy0" onclick="setSys(0)">$\ce{N2O4 <=> 2NO2}$ (endothermic)</button><button class="btn ghost" id="sy1" onclick="setSys(1)">$\ce{N2 + 3H2 <=> 2NH3}$ (exothermic)</button></div>
+<div class="eq" id="syeq"></div>
+<div class="grid">
+<div><b>[Reactant] added/removed</b><input type="range" id="sl_c" min="-2" max="2" step="1" value="0"><small id="lb_c">no change</small></div>
+<div><b>[Product] added/removed</b><input type="range" id="sl_p" min="-2" max="2" step="1" value="0"><small id="lb_p">no change</small></div>
+<div><b>Pressure (volume)</b><input type="range" id="sl_v" min="-2" max="2" step="1" value="0"><small id="lb_v">no change</small></div>
+<div><b>Temperature</b><input type="range" id="sl_t" min="-2" max="2" step="1" value="0"><small id="lb_t">no change</small></div></div>
+<div class="row"><button class="btn alt" onclick="cat()">Add catalyst</button><button class="btn ghost" onclick="resetSim()">↺ Reset</button></div></div>
+<div class="card"><div class="bar"><div id="sbL" style="background:#e4572e"></div><div id="sbR" style="background:#0f8b8d"></div></div>
+<p>$K_c$: <span class="pill" id="skc">unchanged</span> &nbsp; <span id="scol"></span></p><div id="sexp" class="fb"></div></div>
+<div class="learn"><b class="t">💡 Learning points</b><ul><li><b>Key concept:</b> the position shifts to oppose the change; a catalyst does not shift it.</li><li><b>Common mistake:</b> saying a catalyst increases yield. It only helps equilibrium be reached faster.</li><li><b>Link:</b> only the temperature slider changes $K_c$. Pressure acts through the number of gas molecules: it shifts towards the side with fewer gas molecules when increased.</li></ul></div></section><section class="tab" id="tf" data-title="6 · Four factors">
+<h2>6. Four factors</h2>
+<p>Each simulation is a <span class="kw" data-k="closed system">closed system</span> of $\ce{N2O4(g) <=> 2NO2(g)}$ at equilibrium. Make a change, watch the particles and graphs, then read the standard phrase to use in your answers. Rates and concentrations are in arbitrary units.</p>
+<div class="row" id="fnav"></div><div id="fpan"></div></section>
+<section class="tab" id="t6" data-title="7 · Real-world examples">
+<h2>7. Examples in real life</h2>
+<div class="card"><h3>🏭 The Haber process: making ammonia</h3>
+<div class="eq">$\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$ &nbsp; $\Delta H = -92\ \mathrm{kJ\ mol^{-1}}$</div>
+<p>The forward reaction is <span class="kw" data-k="exothermic">exothermic</span> and 4 gas molecules become 2. Click each condition to see why it is chosen.</p>
+<div id="hb"></div><div class="card" id="hbx" style="background:#eef6f7">Choose a condition above.</div>
+<div class="learn"><b class="t">💡 Learning points</b><ul><li><b>Key concept:</b> a compromise between yield (position) and rate.</li><li><b>Common mistake:</b> thinking high temperature gives the highest yield. Low temperature favours ammonia but is far too slow.</li><li><b>Link:</b> raising temperature <i>decreases</i> $K_c$ for this exothermic reaction, so the position shifts left.</li></ul></div></div>
+<div class="card"><h3>🧪 Everyday example: $\ce{NO2}$ / $\ce{N2O4}$ in syringe and water baths</h3>
+<p>Brown $\ce{NO2}$ gas $\rightleftharpoons$ colourless $\ce{N2O4}$. Compress the gas in a syringe: the colour first darkens (more concentrated), then fades as the position shifts towards $\ce{N2O4}$ (fewer gas molecules). Heat it: it gets browner as the endothermic direction is favoured.</p>
+<div class="learn"><b class="t">💡 Learning points</b><ul><li><b>Key concept:</b> a pressure change alters concentration instantly, then the position shifts.</li><li><b>Common mistake:</b> reading the immediate darkening as a shift of position.</li><li><b>Link:</b> the pressure change does not change $K_c$; the temperature change does.</li></ul></div></div>
+<div class="card"><h3>🥤 Fizzy drinks: dissolved carbon dioxide</h3>
+<div class="eq">$\ce{CO2(g) <=> CO2(aq)}$</div>
+<p>In a sealed bottle, $\ce{CO2}$ stays dissolved under pressure. Opening the bottle lowers the pressure of $\ce{CO2(g)}$ above the drink, so the position shifts <b>left</b> and gas bubbles escape. A warm drink goes flat faster because dissolving is exothermic: heating favours the endothermic (leftward) direction.</p>
+<div class="learn"><b class="t">💡 Learning points</b><ul><li><b>Key concept:</b> removing gas shifts the position towards the gas side.</li><li><b>Common mistake:</b> saying $K_c$ changes when the bottle is opened. Only a temperature change alters $K_c$.</li><li><b>Link:</b> a warm drink has a smaller $K_c$ for dissolving, so the position lies further left.</li></ul></div></div>
+<div class="card"><h3>🩸 Oxygen transport in the blood</h3>
+<div class="eq">$\ce{Hb(aq) + O2(g) <=> HbO2(aq)}$</div>
+<p>Haemoglobin (Hb) binds $\ce{O2}$ in the lungs, where $\ce{O2}$ is plentiful, so the position shifts <b>right</b>. In tissues, where $\ce{O2}$ is used up, the position shifts <b>left</b> and $\ce{O2}$ is released. At high altitude, the lower $\ce{O2}$ pressure shifts the position left, so less $\ce{O2}$ is carried and climbers feel breathless.</p>
+<div class="learn"><b class="t">💡 Learning points</b><ul><li><b>Key concept:</b> the same equilibrium shifts right or left because the concentration of $\ce{O2}$ differs in different places.</li><li><b>Common mistake:</b> thinking $K_c$ is smaller at altitude. Body temperature is the same, so $K_c$ is unchanged.</li><li><b>Link:</b> Le Chatelier’s principle explains the shift of position, not a change in $K_c$.</li></ul></div></div>
+<div class="card"><h3>🔵 Cobalt(II) chloride: pink or blue?</h3>
+<div class="eq">$\ce{[Co(H2O)6]^{2+}(aq) + 4Cl^-(aq) <=> [CoCl4]^{2-}(aq) + 6H2O(l)}$ &nbsp; $\Delta H &gt; 0$<br><span style="font-size:.8em">pink (left) ⇌ blue (right)</span></div>
+<p>Adding concentrated $\ce{HCl}$ (more $\ce{Cl^-}$) shifts the position <b>right</b>: the solution turns <b>blue</b>. Adding water shifts it <b>left</b>: <b>pink</b>. Heating favours the endothermic forward reaction: <b>blue</b>. Cooling gives pink.</p>
+<div class="learn"><b class="t">💡 Learning points</b><ul><li><b>Key concept:</b> a colour change shows the direction in which the position has shifted.</li><li><b>Common mistake:</b> assuming all three changes alter $K_c$. Adding $\ce{Cl^-}$ or water shifts the position only. Heating also increases $K_c$ because $\Delta H &gt; 0$.</li><li><b>Link:</b> $K_c$ is bigger at higher temperature for an endothermic reaction.</li></ul></div></div>
+<div class="card"><h3>🌊 Carbon dioxide and ocean acidification</h3>
+<div class="eq">$\ce{CO2(g) + H2O(l) <=> H+(aq) + HCO3^-(aq)}$</div>
+<p>As more $\ce{CO2}$ from the air dissolves in seawater, the position shifts <b>right</b>. More $\ce{H+}$ forms, so the ocean becomes slightly more acidic, making it harder for shellfish and corals to build $\ce{CaCO3}$ shells.</p>
+<div class="learn"><b class="t">💡 Learning points</b><ul><li><b>Key concept:</b> increasing the concentration of a reactant shifts the position towards the products.</li><li><b>Common mistake:</b> thinking the reaction “stops”. It is a new dynamic equilibrium with more $\ce{H+}$.</li><li><b>Link:</b> extra $\ce{CO2}$ shifts the position only. $K_c$ stays the same at constant temperature.</li></ul></div></div>
+</section><section class="tab" id="t7" data-title="8 · Keyword flashcards">
+<h2>8. Keyword flashcards</h2><p>Tap a card to flip it.</p><div class="grid" id="fc"></div></section>
+<section class="tab" id="tb" data-title="9 · Fill in the blanks"><h2>9. Fill in the blanks</h2>
+<p>Type the missing word or phrase, then press <b>Check</b>. Small spelling slips and common variants are accepted.</p>
+<div class="card row" style="position:sticky;top:58px;z-index:5"><span class="pill" id="fbtally">Blanks correct: 0 / 0</span><span class="pill" id="fbitems">Sentences complete: 0 / 0</span><button class="btn ghost" id="fbreset">↺ Reset all</button></div>
+<div id="fbwrap"></div></section>
+<section class="tab" id="t8" data-title="10 · Quiz">
+<h2>10. Quick quiz</h2><div class="card"><div id="qz"></div></div></section>
+</main><div class="tip" id="tip"></div>
+<script>
+const KW={
+"reversible reaction":"A reaction in which products can react to re-form the reactants (shown with $\\rightleftharpoons$).",
+"dynamic equilibrium":"State in a closed system where forward and reverse rates are equal, so concentrations stay constant, although both reactions keep happening.",
+"closed system":"A system where no matter enters or leaves, so equilibrium can be reached.",
+"position of equilibrium":"The relative amounts of reactants and products at equilibrium. Lies to the right = more products; left = more reactants.",
+"Kc":"Equilibrium constant in terms of concentrations: $\\dfrac{[\\text{products}]}{[\\text{reactants}]}$, each raised to its coefficient. Only changes with temperature.",
+"Le Chatelier's principle":"If a change is made to a system at equilibrium, the position shifts to oppose (partially counteract) the change.",
+"catalyst":"Speeds up forward and reverse reactions equally. It does not change the position of equilibrium or $K_c$.",
+"exothermic":"Releases heat to the surroundings (ΔH negative).",
+"endothermic":"Absorbs heat from the surroundings (ΔH positive).",
+"ICE table":"Initial, Change, Equilibrium: a table for working out equilibrium concentrations.",
+"no net change":"The overall concentrations of reactants and products stay constant, because the forward and backward reactions occur at the same rate.",
+"homogeneous system":"All substances are in the same phase (e.g. all liquids), so every species appears in Kc.",
+"heterogeneous system":"Substances are in different phases. Pure solids are left out of Kc because their concentration is constant.",
+"activation energy":"Minimum energy needed for a reaction to occur. A catalyst lowers it for both forward and backward reactions.",
+"Kc is temperature dependent":"Kc only changes when temperature changes. Concentration, pressure and catalyst do not change Kc.",
+"equilibrium yield":"The amount of product present at equilibrium. A catalyst does not change it; it only shortens the time to reach equilibrium.",
+"stoichiometric coefficients":"The numbers in front of species in a balanced equation. They become the powers in Kc and set the mole ratio in ICE tables."
+};
+function kw(t,k){return '<span class="kw" data-k="'+(k||t)+'">'+t+'</span>'}
+const tip=document.getElementById('tip');
+document.addEventListener('mouseover',e=>{const k=e.target.closest&&e.target.closest('.kw');if(!k)return;tip.innerHTML='<b>'+k.dataset.k.replace(/Kc/g,'$K_c$')+'</b><br>'+(KW[k.dataset.k]||'');tip.style.display='block'});
+document.addEventListener('mousemove',e=>{tip.style.left=Math.min(e.clientX+14,innerWidth-340)+'px';tip.style.top=(e.clientY+16)+'px'});
+document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('.kw'))tip.style.display='none'});
+document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('.kw');if(k){tip.innerHTML='<b>'+k.dataset.k.replace(/Kc/g,'$K_c$')+'</b><br>'+(KW[k.dataset.k]||'');tip.style.display='block';tip.style.left='20px';tip.style.top=(e.clientY+16)+'px';setTimeout(()=>tip.style.display='none',3500)}});
+function showTab(id){document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));scrollTo(0,0);if(window.onTab)onTab(id)}
+function initNav(){const n=document.getElementById('nav');document.querySelectorAll('section.tab').forEach(s=>{const b=document.createElement('button');b.textContent=s.dataset.title;b.dataset.t=s.id;b.onclick=()=>showTab(s.id);n.appendChild(b)});showTab(document.querySelector('section.tab').id)}
+
+const RX=[
+{n:"$\\ce{H2(g) + I2(g) <=> 2HI(g)}$",e:"$K_c = \\dfrac{[\\ce{HI}]^{2}}{[\\ce{H2}][\\ce{I2}]}$",u:"$\\dfrac{(\\mathrm{mol\\ dm^{-3}})^2}{(\\mathrm{mol\\ dm^{-3}})(\\mathrm{mol\\ dm^{-3}})}$",r:"no units (they cancel)"},
+{n:"$\\ce{N2O4(g) <=> 2NO2(g)}$",e:"$K_c = \\dfrac{[\\ce{NO2}]^{2}}{[\\ce{N2O4}]}$",u:"$\\dfrac{(\\mathrm{mol\\ dm^{-3}})^2}{(\\mathrm{mol\\ dm^{-3}})}$",r:"$\\mathrm{mol\\ dm^{-3}}$"},
+{n:"$\\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$",e:"$K_c = \\dfrac{[\\ce{NH3}]^{2}}{[\\ce{N2}][\\ce{H2}]^{3}}$",u:"$\\dfrac{(\\mathrm{mol\\ dm^{-3}})^2}{(\\mathrm{mol\\ dm^{-3}})(\\mathrm{mol\\ dm^{-3}})^3}$",r:"$\\mathrm{mol^{-2}\\ dm^{6}}$"},
+{n:"$\\ce{Fe^{3+}(aq) + SCN^-(aq) <=> FeSCN^{2+}(aq)}$",e:"$K_c = \\dfrac{[\\ce{FeSCN^{2+}}]}{[\\ce{Fe^{3+}}][\\ce{SCN^-}]}$",u:"$\\dfrac{\\mathrm{mol\\ dm^{-3}}}{(\\mathrm{mol\\ dm^{-3}})(\\mathrm{mol\\ dm^{-3}})}$",r:"$\\mathrm{mol^{-1}\\ dm^{3}}$"},
+{n:"$\\ce{CH3COOH(l) + CH3CH2OH(l) <=> CH3COOCH2CH3(l) + H2O(l)}$",e:"$K_c = \\dfrac{[\\ce{CH3COOCH2CH3}][\\ce{H2O}]}{[\\ce{CH3COOH}][\\ce{CH3CH2OH}]}$",u:"$\\dfrac{(\\mathrm{mol\\ dm^{-3}})^2}{(\\mathrm{mol\\ dm^{-3}})^2}$",r:"no units (they cancel)",note:"All four liquids are mixed together in <b>one phase</b>, so every species, including $\\ce{H2O}$, appears in $K_c$."},
+{n:"$\\ce{CaCO3(s) <=> CaO(s) + CO2(g)}$ (heterogeneous)",e:"$K_c = [\\ce{CO2}]$",u:"$\\mathrm{mol\\ dm^{-3}}$",r:"$\\mathrm{mol\\ dm^{-3}}$",l:["<b>Key concept:</b> this equilibrium is <b>heterogeneous</b>: the solids are in a different phase from the gas. The concentration of a pure solid is constant, so $\\ce{CaCO3(s)}$ and $\\ce{CaO(s)}$ are <b>left out</b> of $K_c$. Only $\\ce{CO2(g)}$ appears.","<b>Common mistake:</b> writing $K_c = \\dfrac{[\\ce{CaO}][\\ce{CO2}]}{[\\ce{CaCO3}]}$. Species with state symbol (s) never appear in $K_c$.","<b>Link:</b> $K_c$ here equals $[\\ce{CO2}]$ at equilibrium. A large $K_c$ still means the position lies to the right."]}];
+(function(){const b=document.getElementById('kcbtns');RX.forEach((r,i)=>{const x=document.createElement('button');x.className='btn ghost';x.textContent=r.n;x.onclick=()=>{document.getElementById('kcexp').innerHTML='<div style="font-size:.85em;margin-bottom:6px">'+r.n+'</div>'+r.e;document.getElementById('kcunit').innerHTML='<p><b>Units:</b> '+r.u+' → <span class="pill">'+r.r+'</span></p>'+(r.note?'<p>'+r.note+'</p>':'')+(r.l?'<div class="learn"><b class="t">💡 Learning points</b><ul>'+r.l.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'')};b.appendChild(x)})})();
+(function(){
+const cv=document.getElementById('c1'),g=cv.getContext('2d'),gr=document.getElementById('c1g').getContext('2d'),gc=document.getElementById('c1h').getContext('2d');
+const BX=10,BY=10,BW=590,BH=340,KF=0.0025,KR=0.0025,WIN=360,SAMP=5,STEPMS=1000/60;
+let P=[],fr=0,rr=0,fe=0,re=0,H=[],run=true,stopped=false,fc=0,lastMsg='',drag={},eqF=0,eqOn=false,eqMs=0,since=0,acc=0,lastT=0;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const $=id=>document.getElementById(id);
+function mk(t,x,y){const s=rnd(0.3,0.7),a=rnd(0,6.283);return{t:t,x:x===undefined?rnd(BX+20,BX+BW-20):x,y:y===undefined?rnd(BY+20,BY+BH-20):y,vx:s*Math.cos(a),vy:s*Math.sin(a)}}
+const cnt=t=>P.reduce((n,p)=>n+(p.t===t?1:0),0);
+function reset(){fr=0;rr=0;fe=0;re=0;H=[];fc=0;eqF=0;eqOn=false;eqMs=0;since=0;stopped=false;lastMsg=''}
+function init(a,b){P=[];reset();for(let i=0;i<a;i++)P.push(mk('A'));for(let i=0;i<b;i++)P.push(mk('B'))}
+function setCount(t,n){let c=cnt(t);while(c<n){P.push(mk(t));c++}while(c>n){const idx=[];P.forEach((p,i)=>{if(p.t===t)idx.push(i)});P.splice(idx[Math.floor(Math.random()*idx.length)],1);c--}}
+function disturb(){since=0;eqF=0;eqOn=false;eqMs=0;stopped=false;lastMsg='';run=true;$('pbtn').textContent='⏸ Pause'}
+function rand(n){const f=Math.floor(n);return f+(Math.random()<n-f?1:0)}
+function step(){
+ P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<BX+9){p.x=BX+9;p.vx=Math.abs(p.vx)}if(p.x>BX+BW-9){p.x=BX+BW-9;p.vx=-Math.abs(p.vx)}if(p.y<BY+9){p.y=BY+9;p.vy=Math.abs(p.vy)}if(p.y>BY+BH-9){p.y=BY+BH-9;p.vy=-Math.abs(p.vy)}});
+ const nA=cnt('A'),nB=cnt('B');
+ let n=Math.min(rand(KF*nA),nA);
+ for(let i=0;i<n;i++){const c=[];P.forEach((p,j)=>{if(p.t==='A')c.push(j)});const j=c[Math.floor(Math.random()*c.length)];const p=P[j];P.splice(j,1);const a=rnd(0,6.283),s=rnd(0.3,0.7);P.push({t:'B',x:p.x,y:p.y,vx:s*Math.cos(a),vy:s*Math.sin(a)});P.push({t:'B',x:p.x,y:p.y,vx:-s*Math.cos(a),vy:-s*Math.sin(a)});fe++}
+ const nB2=cnt('B');let m=Math.min(rand(KR*nB2*nB2/100),Math.floor(nB2/2));
+ for(let i=0;i<m;i++){const bs=P.filter(p=>p.t==='B');if(bs.length<2)break;const p1=bs[Math.floor(Math.random()*bs.length)];let p2=null,d=1e9;bs.forEach(q=>{if(q!==p1){const dd=(q.x-p1.x)**2+(q.y-p1.y)**2;if(dd<d){d=dd;p2=q}}});const x=(p1.x+p2.x)/2,y=(p1.y+p2.y)/2;P=P.filter(p=>p!==p1&&p!==p2);P.push(mk('A',x,y));re++}
+ const a2=cnt('A'),b2=cnt('B');
+ fr+=(KF*a2*60-fr)*0.05;rr+=(KR*b2*b2/100*60-rr)*0.05;
+ fc++;since++;if(fc%SAMP===0){H.push([fr,rr,a2,b2]);if(H.length>WIN)H.shift()}
+ const mx=Math.max(fr,rr),df=Math.abs(fr-rr);
+ if(!eqOn){if(since>180&&mx>=0.4&&df<0.2*mx)eqF++;else eqF=0;if(eqF>=120){eqOn=true;eqMs=0}}
+ else{eqMs+=STEPMS;if(mx<0.4||df>0.35*mx){eqOn=false;eqF=0;eqMs=0}else if(eqMs>=10000){run=false;stopped=true;$('pbtn').textContent='▶ Resume'}}
+}
+function arrow(x1,y1,x2,y2,w,col){const dir=x2>x1?1:-1,hl=Math.max(14,w*1.3);g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2-dir*hl,y2);g.stroke();g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-dir*hl,y2-w*0.9-6);g.lineTo(x2-dir*hl,y2+w*0.9+6);g.closePath();g.fill()}
+function graph(ctx,W,Ht,series,ymax,ylab,title,dec){
+ const L=66,R=14,T=40,B=44,pw=W-L-R,ph=Ht-T-B;ctx.clearRect(0,0,W,Ht);
+ ctx.fillStyle='#14263a';ctx.font='bold 18px sans-serif';ctx.textAlign='left';ctx.fillText(title,L,24);
+ ctx.font='14px sans-serif';ctx.textAlign='right';
+ for(let i=0;i<=5;i++){const y=T+ph-ph*i/5;ctx.strokeStyle='#e1e8ee';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(L+pw,y);ctx.stroke();ctx.fillStyle='#555';ctx.fillText((ymax*i/5).toFixed(dec),L-6,y+5)}
+ ctx.strokeStyle='#666';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,T+ph);ctx.lineTo(L+pw,T+ph);ctx.stroke();
+ ctx.save();ctx.translate(16,T+ph/2);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillStyle='#333';ctx.font='14px sans-serif';ctx.fillText(ylab,0,0);ctx.restore();
+ ctx.textAlign='right';ctx.fillStyle='#333';ctx.fillText('time →',L+pw,Ht-10);
+ series.forEach((sr,si)=>{ctx.strokeStyle=sr.c;ctx.lineWidth=3;ctx.beginPath();H.forEach((h,i)=>{const x=L+i*pw/WIN,y=T+ph-Math.min(h[sr.k],ymax)/ymax*ph;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle=sr.c;ctx.font='bold 15px sans-serif';ctx.textAlign='right';ctx.fillText(sr.l,L+pw-6,T+18+si*20)});
+}
+function draw(){
+ g.clearRect(0,0,900,360);
+ const nA=cnt('A'),nB=cnt('B');
+ g.fillStyle='rgba(139,69,19,'+(0.04+0.4*Math.min(1,nB/60))+')';g.fillRect(BX,BY,BW,BH);g.strokeStyle='#14263a';g.lineWidth=3;g.strokeRect(BX,BY,BW,BH);
+ P.forEach(p=>{if(p.t==='A'){g.fillStyle='#b8c7d1';g.strokeStyle='#5b7385';g.lineWidth=2;[-5,5].forEach(o=>{g.beginPath();g.arc(p.x+o,p.y,7,0,6.283);g.fill();g.stroke()})}else{g.fillStyle='#8b4513';g.strokeStyle='#5a2d0c';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,7,0,6.283);g.fill();g.stroke()}});
+ g.fillStyle='#14263a';g.font='bold 17px sans-serif';g.textAlign='left';
+ g.fillText('Forward: N₂O₄ → 2NO₂',620,40);arrow(620,80,885,80,3+fr*3,'#0f8b8d');g.fillStyle='#0f8b8d';g.fillText('rate ≈ '+fr.toFixed(1)+' per s',620,128);g.font='15px sans-serif';g.fillStyle='#333';g.fillText('conversions so far: '+fe,620,150);
+ g.fillStyle='#14263a';g.font='bold 17px sans-serif';g.fillText('Reverse: 2NO₂ → N₂O₄',620,200);arrow(885,240,620,240,3+rr*3,'#e4572e');g.fillStyle='#e4572e';g.fillText('rate ≈ '+rr.toFixed(1)+' per s',620,288);g.font='15px sans-serif';g.fillStyle='#333';g.fillText('conversions so far: '+re,620,310);
+ g.fillStyle='#14263a';g.font='bold 15px sans-serif';g.fillText('N₂O₄: '+nA+'   NO₂: '+nB,620,345);
+ graph(gr,600,400,[{k:0,c:'#0f8b8d',l:'forward rate'},{k:1,c:'#e4572e',l:'reverse rate'}],8,'rate (conversions per s)','Rate–time graph',0);
+ let cm=20;H.forEach(h=>{cm=Math.max(cm,h[2],h[3])});cm=Math.ceil(cm/10)*10;
+ graph(gc,600,400,[{k:3,c:'#8b4513',l:'[NO₂]'},{k:2,c:'#5b7385',l:'[N₂O₄]'}],cm,'concentration (particles ∝ mol dm⁻³)','Concentration–time graph',0);
+ let msg;const mx=Math.max(fr,rr);
+ if(stopped)msg='Stopped 10 s after equilibrium. Drag a live slider or press Start.';
+ else if(eqOn)msg='Dynamic equilibrium: forward rate = reverse rate (stops in '+Math.ceil((10000-eqMs)/1000)+' s)';
+ else if(mx<0.3)msg='almost no reaction';else if(Math.abs(fr-rr)<0.12*mx)msg='Rates almost equal: confirming equilibrium…';else if(fr>rr)msg='Forward rate > reverse rate: net change towards NO₂';else msg='Reverse rate > forward rate: net change towards N₂O₄';
+ if(msg!==lastMsg){lastMsg=msg;$('s1msg').textContent=msg}
+ if(!drag.lA&&+$('lA').value!==nA){$('lA').value=nA}
+ if(!drag.lB&&+$('lB').value!==nB){$('lB').value=nB}
+ if($('lAv').textContent!=nA)$('lAv').textContent=nA;if($('lBv').textContent!=nB)$('lBv').textContent=nB;
+}
+function visible(){return $('t1').classList.contains('on')}
+function loop(ts){const dt=Math.min(50,ts-lastT||16);lastT=ts;if(visible()){if(run){acc+=dt;let k=0;while(acc>=STEPMS&&k<4){step();acc-=STEPMS;k++}if(acc>STEPMS*4)acc=0}draw()}requestAnimationFrame(loop)}
+['lA','lB'].forEach(id=>{const el=$(id);el.addEventListener('pointerdown',()=>drag[id]=true);window.addEventListener('pointerup',()=>drag[id]=false);el.addEventListener('input',()=>{disturb();setCount(id==='lA'?'A':'B',+el.value)})});
+$('iA').addEventListener('input',e=>$('iAv').textContent=e.target.value);$('iB').addEventListener('input',e=>$('iBv').textContent=e.target.value);
+window.sim1Start=function(){init(+$('iA').value,+$('iB').value);run=true;$('pbtn').textContent='⏸ Pause'};
+window.sim1Pause=function(){if(stopped){stopped=false;eqOn=false;eqF=0;eqMs=0;since=0;run=true;lastMsg=''}else run=!run;$('pbtn').textContent=run?'⏸ Pause':'▶ Resume'};
+init(20,0);requestAnimationFrame(loop);
+})();
+window.onTab=function(id){};
+
+
+function kcPos(){const k=Math.pow(10,+document.getElementById('kcs').value);document.getElementById('kcv').textContent=k<0.01||k>100?k.toExponential(1):k.toFixed(2);const b=k/(1+k)*100,a=100-b;const A=document.getElementById('bA'),B=document.getElementById('bB');A.style.width=a+'%';B.style.width=b+'%';A.textContent=a>12?'A '+a.toFixed(0)+'%':'';B.textContent=b>12?'B '+b.toFixed(0)+'%':'';document.getElementById('kcmsg').textContent=k>10?'Large $K_c$: position lies to the right (products favoured).':k<0.1?'Small $K_c$: position lies to the left (reactants favoured).':'$K_c$ close to 1: significant amounts of both reactants and products.'}
+const SORT=[["Increase concentration of a reactant","pos","The position shifts right, but $K_c$ is unchanged."],["Increase pressure (gaseous system)","pos","The position may shift, but $K_c$ is unchanged."],["Increase temperature","both","Temperature is the only factor that changes $K_c$, and so also shifts the position."],["Add a catalyst","none","A catalyst speeds up both directions equally; neither position nor $K_c$ changes."],["Remove a product as it forms","pos","The position shifts right to replace it, but $K_c$ is unchanged."]];
+(function(){const d=document.getElementById('sortq');SORT.forEach((s,i)=>{const r=document.createElement('div');r.className='row';r.style.margin='6px 0';r.innerHTML='<span style="flex:1;min-width:230px"><b>'+s[0]+'</b></span>';[['pos','Position shifts, $K_c$ same'],['both','Position shifts AND $K_c$ changes'],['none','Neither changes']].forEach(o=>{const b=document.createElement('button');b.className='btn ghost';b.textContent=o[1];b.onclick=()=>{const ok=o[0]===s[1];const f=document.getElementById('sortfb');f.className='fb '+(ok?'good':'badc');f.textContent=(ok?'✔ Correct. ':'✘ Not quite. ')+s[2]};r.appendChild(b)});d.appendChild(r)})})();
+kcPos();
+
+
+const R=String.raw;
+const C=['#7b3fb0','#1565c0','#1e8e3e'];
+const tc=(i,t)=>R`\textcolor{${C[i]}}{${t}}`;
+const EX=[
+{t:R`Example 1: esterification (cyclic ester) at equilibrium`,
+ eq:R`$\ce{HOCH2CH2CH2CH2COOH(l) <=> \text{cyclic ester}(l) + H2O(l)}$`,
+ q:R`2.0 mol of 5-hydroxypentanoic acid is allowed to reach equilibrium in a mixture of volume 200 $\mathrm{cm^{3}}$ (0.200 $\mathrm{dm^{3}}$). 5% of the acid remains at equilibrium. Find $K_c$. <span style="font-size:.8em">(Tutorial Q2)</span>`,
+ sp:[R`hydroxy acid`,R`cyclic ester`,R`$\ce{H2O}$`],ratio:'1 : 1 : 1',
+ rows:[['I: Initial',['<b>10.0</b>','0','0']],['C: Change',['−9.5','+9.5','+9.5']],['E: Equilibrium',['0.50','9.5','9.5']]],
+ ex:[R`Convert moles to concentration: 2.0 mol ÷ 0.200 $\mathrm{dm^{3}}$ = 10.0 $\mathrm{mol\ dm^{-3}}$. The ester and water start at 0.`,
+ R`5% remains, so 95% has reacted: change in acid = −(0.95 × 10.0) = −9.5. Mole ratio 1 : 1 : 1, so the ester and the water each gain +9.5.`,
+ R`Equilibrium = Initial + Change: acid = 10.0 − 9.5 = <b>0.50</b>; ester = 0 + 9.5 = <b>9.5</b>; water = 0 + 9.5 = <b>9.5</b>.`],
+ calc:R`$K_c = \dfrac{[\text{ester}][\ce{H2O}]}{[\text{acid}]} = \dfrac{${tc(1,'9.5')} \times ${tc(2,'9.5')}}{${tc(0,'0.50')}} = \mathbf{181\ mol\ dm^{-3}}$ (180.5 rounded)<br><span style="font-size:.9em">Reverse reaction (hydrolysis): $K_c' = \dfrac{1}{K_c} = \dfrac{1}{181} = \mathbf{5.52\times10^{-3}\ mol^{-1}\ dm^{3}}$</span>`,
+ l:[R`<b>Key concept:</b> convert to concentration first, then use the mole ratio (here 1 : 1 : 1) for the change row. All substances are liquids in one phase, so water is included in $K_c$.`,R`<b>Common mistake:</b> leaving water out of $K_c$ because it is the solvent. Here every substance is part of the same mixture, so water appears.`,R`<b>Link:</b> $K_c$ is large (181), so the position lies far to the right. For the reverse reaction, $K_c'$ is the reciprocal and the position lies far to the left.`]},
+{t:R`Example 2: 2 : 1 : 2 stoichiometry, $\ce{2SO2 + O2 <=> 2SO3}$`,
+ eq:R`$\ce{2SO2(g) + O2(g) <=> 2SO3(g)}$`,
+ q:R`4 mol $\ce{SO2}$ and 3 mol $\ce{O2}$ are placed in a 2 $\mathrm{dm^{3}}$ reactor at 450 °C. 95% of the $\ce{SO2}$ is converted to $\ce{SO3}$. Find $K_c$. <span style="font-size:.8em">(Tutorial Q3b)</span>`,
+ sp:[R`$\ce{SO2}$`,R`$\ce{O2}$`,R`$\ce{SO3}$`],ratio:'2 : 1 : 2',
+ rows:[['I: Initial',['<b>2.00</b>','<b>1.50</b>','0']],['C: Change',['−1.90','−0.95','+1.90']],['E: Equilibrium',['0.10','0.55','1.90']]],
+ ex:[R`Concentrations: $\ce{SO2}$ = 4 ÷ 2 = 2.00; $\ce{O2}$ = 3 ÷ 2 = 1.50 $\mathrm{mol\ dm^{-3}}$; $\ce{SO3}$ = 0.`,
+ R`95% of the $\ce{SO2}$ reacts: change = −(0.95 × 2.00) = −1.90 = −2(0.95). Ratio $\ce{SO2}$ : $\ce{O2}$ : $\ce{SO3}$ = 2 : 1 : 2, so $\ce{O2}$ changes by −1.90 ÷ 2 = −0.95, and $\ce{SO3}$ by +1.90 = +2(0.95).`,
+ R`$\ce{SO2}$ = 2.00 − 1.90 = <b>0.10</b>; $\ce{O2}$ = 1.50 − 0.95 = <b>0.55</b>; $\ce{SO3}$ = 0 + 1.90 = <b>1.90</b>.`],
+ calc:R`$K_c = \dfrac{[\ce{SO3}]^{2}}{[\ce{SO2}]^{2}[\ce{O2}]} = \dfrac{(${tc(2,'1.90')})^2}{(${tc(0,'0.10')})^2(${tc(1,'0.55')})} = \mathbf{656\ mol^{-1}\ dm^{3}}$`,
+ l:[R`<b>Key concept:</b> in a 2 : 1 : 2 reaction the $\ce{O2}$ change is <i>half</i> the $\ce{SO2}$ change, while $\ce{SO3}$ matches $\ce{SO2}$.`,R`<b>Common mistake:</b> forgetting to square the concentrations (the power is the coefficient) and forgetting the units: $\dfrac{(\mathrm{mol\ dm^{-3}})^2}{(\mathrm{mol\ dm^{-3}})^3} = \mathrm{mol^{-1}\ dm^{3}}$.`,R`<b>Link:</b> $K_c$ = 656 is large, so the position lies to the right (high conversion).`]},
+{t:R`Example 3: removing a product, then finding the new equilibrium`,
+ eq:R`$\ce{2SO2(g) + O2(g) <=> 2SO3(g)}$`,
+ q:R`Continue Example 2. Some $\ce{SO3}$ is removed once equilibrium is reached. At the new equilibrium, 1.01 mol $\ce{O2}$ remains (in 2 $\mathrm{dm^{3}}$) at the same temperature. Find the new amount of $\ce{SO3}$. <span style="font-size:.8em">(Tutorial Q3c)</span>`,
+ sp:[R`$\ce{SO2}$`,R`$\ce{O2}$`,R`$\ce{SO3}$`],ratio:'2 : 1 : 2',
+ rows:[['Old equilibrium',['0.10','0.55','1.90']],['C: Change (shifts right)',['−0.090','−0.045','SO₃ removed, then +0.090']],['New equilibrium',['0.010','<b>0.505</b>','$y \\div 2$']]],
+ ex:[R`These are the equilibrium concentrations from Example 2, before any $\ce{SO3}$ is removed.`,
+ R`Removing $\ce{SO3}$ shifts the position to the right. New $[\ce{O2}]$ = 1.01 ÷ 2 = 0.505, so $\ce{O2}$ changes by 0.505 − 0.55 = −0.045. Ratio 2 : 1, so $\ce{SO2}$ changes by −2(0.045) = −0.090.`,
+ R`$\ce{SO2}$ = 0.10 − 0.090 = <b>0.010</b>; $\ce{O2}$ = <b>0.505</b>. Let the new amount of $\ce{SO3}$ be $y$ mol, so $[\ce{SO3}] = y \div 2$.`],
+ calc:R`$K_c$ is unchanged (same temperature): $656 = \dfrac{(${tc(2,'y/2')})^2}{(${tc(0,'0.010')})^2(${tc(1,'0.505')})}$<br>$(y/2)^2 = 656 \times 0.010^2 \times 0.505 = 0.0331$, so $y/2 = 0.182$ and <b>$y = 0.364$ mol</b>`,
+ l:[R`<b>Key concept:</b> after a disturbance the position shifts, but the <i>same</i> $K_c$ applies at the new equilibrium (temperature unchanged).`,R`<b>Common mistake:</b> recalculating a new $K_c$. Concentration changes never change $K_c$; only temperature does.`,R`<b>Link:</b> removing product shifts the position right, so $\ce{SO2}$ and $\ce{O2}$ fall while $\ce{SO3}$ is partly replaced.`]}];
+(function(){const d=document.getElementById('ex');EX.forEach((e,i)=>{const c=document.createElement('div');c.className='card';
+ const key='<div class="ckey" style="font-size:.85em"><span class="i"><span class="lg" style="background:#ffd9c7;border-color:#c2410c;border-radius:4px"></span> shaded row = <b>change</b></span>'+e.sp.map((x,k)=>'<span class="i"><span class="lg" style="background:'+C[k]+';border-color:'+C[k]+'"></span> '+x+'</span>').join('')+'</div>';
+ c.innerHTML='<h3>'+e.t+'</h3><div class="eq">'+e.eq+'</div><p>'+e.q+'</p>'+key+'<table class="t"><thead><tr><th>Concentration / $\\mathrm{mol\\ dm^{-3}}$</th>'+e.sp.map((x,k)=>'<th style="color:'+C[k]+'">'+x+'</th>').join('')+'</tr></thead><tbody><tr><td class="l">Mole ratio</td>'+e.ratio.split(' : ').map(x=>'<td>'+x+'</td>').join('')+'</tr>'+e.rows.map((r,ri)=>'<tr class="ir'+(ri==1?' chg':'')+'"><td class="l">'+r[0]+'</td>'+r[1].map((x,k)=>'<td style="color:'+C[k]+'">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table><p style="font-size:.8em;margin:4px 0">Bold values are given or reused. Each number keeps its species colour into the $K_c$ substitution.</p><div class="stp"></div><div class="calc" style="display:none;font-size:1.05em;margin:8px 0"></div><button class="btn">Reveal next step</button><button class="btn ghost">↺</button><div class="learn" style="display:none"><b class="t">💡 Learning points</b><ul>'+e.l.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+ d.appendChild(c);let n=0;const rows=c.querySelectorAll('tr.ir'),stp=c.querySelector('.stp'),calc=c.querySelector('.calc'),bt=c.querySelectorAll('button')[0],rs=c.querySelectorAll('button')[1],ln=c.querySelector('.learn');
+ bt.onclick=()=>{if(n<3){rows[n].style.display='table-row';const p=document.createElement('p');p.style.margin='4px 0';p.innerHTML='<b>'+e.rows[n][0]+':</b> '+e.ex[n];stp.appendChild(p)}else if(n===3){calc.style.display='block';calc.innerHTML='<b>Step 4 · Substitute into $K_c$:</b><br>'+e.calc;ln.style.display='block'}n=Math.min(n+1,4);if(n>=4)bt.textContent='Done'};
+ rs.onclick=()=>{n=0;rows.forEach(r=>r.style.display='none');stp.innerHTML='';calc.style.display='none';calc.innerHTML='';ln.style.display='none';bt.textContent='Reveal next step'}})})();
+const SYS=[{eq:"$\\ce{N2O4(g) <=> 2NO2(g)}$  $\\Delta H = +57\\ \\mathrm{kJ\\ mol^{-1}}$ (colourless $\\rightleftharpoons$ brown)",R:"$\\ce{N2O4}$",P:"$\\ce{NO2}$",dn:1,endo:true},{eq:"$\\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$  $\\Delta H = -92\\ \\mathrm{kJ\\ mol^{-1}}$",R:"$\\ce{N2}$ and $\\ce{H2}$",P:"$\\ce{NH3}$",dn:-2,endo:false}];
+let sy=0,pos=50,kcs=0,prev={c:0,p:0,v:0,t:0};
+function setSys(i){sy=i;document.getElementById('sy0').className='btn'+(i?' ghost':'');document.getElementById('sy1').className='btn'+(i?'':' ghost');resetSim()}
+function resetSim(){pos=50;kcs=0;prev={c:0,p:0,v:0,t:0};['c','p','v','t'].forEach(k=>{document.getElementById('sl_'+k).value=0;lab(k,0)});document.getElementById('syeq').textContent=SYS[sy].eq;document.getElementById('sexp').textContent='Move a slider to disturb the equilibrium.';document.getElementById('sexp').className='fb';render()}
+const LB={c:['reactant removed (lots)','reactant removed','no change','reactant added','reactant added (lots)'],p:['product removed (lots)','product removed','no change','product added','product added (lots)'],v:['pressure much lower (larger volume)','pressure lower','no change','pressure higher (smaller volume)','pressure much higher'],t:['much colder','colder','no change','hotter','much hotter']};
+function lab(k,v){document.getElementById('lb_'+k).textContent=LB[k][v+2]}
+function render(){document.getElementById('sbL').style.width=(100-pos)+'%';document.getElementById('sbR').style.width=pos+'%';document.getElementById('sbL').textContent=SYS[sy].R;document.getElementById('sbR').textContent=SYS[sy].P;document.getElementById('skc').textContent=kcs>0?'$K_c$ increased':kcs<0?'$K_c$ decreased':'$K_c$ unchanged';const s=SYS[sy];const col=sy==0?'Colour: '+(pos>65?'dark brown':pos>40?'light brown':'pale / almost colourless'):'';document.getElementById('scol').textContent=col}
+function say(m,right,kc){const e=document.getElementById('sexp');e.className='fb good';e.innerHTML=m+' → position shifts to the <b>'+(right===0?'neither side':right>0?'right':'left')+'</b>. '+kc}
+function mv(d){pos=Math.max(8,Math.min(92,pos+d*14))}
+['c','p','v','t'].forEach(k=>{document.getElementById('sl_'+k).oninput=function(){const v=+this.value,d=v-prev[k];prev[k]=v;lab(k,v);if(!d)return;const s=SYS[sy];
+if(k==='c'){const dir=d>0?1:-1;mv(dir);say(d>0?'More reactant added':'Reactant removed',dir,'$K_c$ unchanged. The system opposes the change by '+(d>0?'using up':'making')+' reactant.')}
+if(k==='p'){const dir=d>0?-1:1;mv(dir);say(d>0?'More product added':'Product removed',dir,'$K_c$ unchanged. The system opposes the change by '+(d>0?'using up':'making')+' product.')}
+if(k==='v'){const dir=d>0?(s.dn>0?-1:1):(s.dn>0?1:-1);mv(dir);say(d>0?'Pressure increased':'Pressure decreased',dir,'$K_c$ unchanged. '+(s.dn>0?'Reactant side has 1 gas molecule, product side has 2.':'Reactant side has 4 gas molecules, product side has 2.')+' Higher pressure favours the side with fewer gas molecules.')}
+if(k==='t'){const heat=d>0;const dir=(heat===s.endo)?1:-1;mv(dir);kcs+=dir>0?1:-1;if(!heat&&false){}say(heat?'Temperature increased':'Temperature decreased',dir,'<b>$K_c$ '+(dir>0?'increases':'decreases')+'.</b> The system opposes by '+(heat?'absorbing heat (endothermic direction favoured)':'releasing heat (exothermic direction favoured)')+'.')}
+render()}});
+function cat(){document.getElementById('sexp').className='fb badc';document.getElementById('sexp').innerHTML='Catalyst added: forward and reverse rates increase equally. Neither the position nor $K_c$ changes; equilibrium is just reached faster.'}
+setSys(0);
+
+
+const HB=[["Temperature ~450 °C","Low temperature gives a higher yield, but the rate would be too slow. 450 °C is a compromise between rate and yield."],["Pressure ~200 atm","High pressure favours the side with fewer gas molecules (2 $\\ce{NH3}$ vs 4 reactant molecules), but very high pressure is costly and hazardous."],["Iron catalyst","Increases the rate of forward and reverse reactions equally, so equilibrium is reached faster. It does not change yield or $K_c$."],["Removing $\\ce{NH3}$ by liquefying","Removing product shifts the position right, making more $\\ce{NH3}$. Unreacted $\\ce{N2}$ and $\\ce{H2}$ are recycled."]];
+(function(){const d=document.getElementById('hb');HB.forEach(x=>{const b=document.createElement('button');b.className='btn ghost';b.textContent=x[0];b.onclick=()=>{document.getElementById('hbx').innerHTML='<b>'+x[0]+':</b> '+x[1]};d.appendChild(b)});
+const f=document.getElementById('fc');Object.keys(KW).forEach(k=>{const c=document.createElement('div');c.className='card';c.style.cssText='cursor:pointer;min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center';const t='<b style="font-size:1.2em;color:#0a6163">'+k.replace(/Kc/g,'$K_c$')+'</b>';c.innerHTML=t;let o=false;c.onclick=()=>{o=!o;c.innerHTML=o?KW[k]:t;c.style.background=o?'#fff8e6':'#fff'};f.appendChild(c)})})();
+
+/* ===== FOUR FACTORS ===== */
+try{(function(){
+const $=id=>document.getElementById(id), rnd=(a,b)=>a+Math.random()*(b-a);
+const T=20,T0=3,DT=0.02,KF=0.2,KR=0.05,SC=5,DUR=18;
+const FAC={
+conc:{n:'Concentration',opts:[['addB','Add NO₂'],['addA','Add N₂O₄'],['remB','Remove NO₂'],['remA','Remove N₂O₄']],amt:'Amount changed',
+ learn:[R`<b>Key concept:</b> adding a species shifts the position to use it up; removing a species shifts the position to replace it.`,R`<b>Common mistake:</b> saying $K_c$ changes. After a concentration change the ratio $\dfrac{[\ce{NO2}]^2}{[\ce{N2O4}]}$ is briefly different, then returns to the <i>same</i> $K_c$.`,R`<b>Link:</b> a change in concentration shifts the position of equilibrium but leaves $K_c$ unchanged.`],
+ kc:'Only temperature changes $K_c$. Here the system returns to the same value of $K_c$.'},
+pres:{n:'Pressure',opts:[['comp','Increase pressure (compress)'],['exp','Decrease pressure (expand)']],amt:'Size of volume change',
+ learn:[R`<b>Key concept:</b> a pressure change shifts the position towards the side with fewer gas molecules (if pressure increases) or more gas molecules (if pressure decreases). Here 1 mol of $\ce{N2O4}$ (left) becomes 2 mol of $\ce{NO2}$ (right).`,R`<b>Common mistake:</b> reading the instant darkening on compression as a shift. First all concentrations rise (darker), then the position shifts towards $\ce{N2O4}$ and the colour fades.`,R`<b>Link:</b> pressure changes the position of equilibrium but not the value of $K_c$.`],
+ kc:'Pressure changes do not change $K_c$. The ratio changes for a moment, then returns to the same $K_c$.'},
+temp:{n:'Temperature',opts:[['heat','Increase temperature'],['cool','Decrease temperature']],amt:'Size of temperature change',
+ learn:[R`<b>Key concept:</b> increasing temperature favours the endothermic direction; decreasing temperature favours the exothermic direction. Here the forward reaction is endothermic ($\Delta H = +57\ \mathrm{kJ\ mol^{-1}}$).`,R`<b>Common mistake:</b> saying heating speeds up only the endothermic reaction. Both rates rise, but the endothermic one rises <i>more</i>, so the position shifts.`,R`<b>Link:</b> temperature is the <b>only</b> factor that changes $K_c$: it increases for an endothermic reaction when heated, and decreases when cooled.`],
+ kc:'Temperature changes the value of $K_c$ (increases when an endothermic reaction is heated).'},
+cat:{n:'Catalyst',opts:[['eq','Add catalyst to equilibrium mixture'],['fresh','Start from pure N₂O₄: with vs without']],amt:'Catalyst strength',
+ learn:[R`<b>Key concept:</b> a catalyst increases the rate of both forward and backward reactions by the same extent, so equilibrium is reached faster.`,R`<b>Common mistake:</b> saying a catalyst increases yield or shifts the position to the right. It does neither.`,R`<b>Link:</b> a catalyst lowers the activation energy of both directions equally, so the position and $K_c$ are unchanged.`],
+ kc:'A catalyst has no effect on $K_c$ (it is temperature dependent only).'}};
+const PH={
+addB:'Adding NO₂ results in an increase in [NO₂]. Position of equilibrium shifts left to reduce [NO₂].',
+addA:'Adding N₂O₄ results in an increase in [N₂O₄]. Position of equilibrium shifts right to reduce [N₂O₄].',
+remB:'Removing NO₂ results in a decrease in [NO₂]. Position of equilibrium shifts right to increase [NO₂].',
+remA:'Removing N₂O₄ results in a decrease in [N₂O₄]. Position of equilibrium shifts left to increase [N₂O₄].',
+comp:'Increasing the pressure (by decreasing the volume) increases the concentrations of all gases. Position of equilibrium shifts left to decrease the pressure by producing fewer gas molecules (1 mol of N₂O₄ instead of 2 mol of NO₂).',
+exp:'Decreasing the pressure (by increasing the volume) decreases the concentrations of all gases. Position of equilibrium shifts right to increase the pressure by producing more gas molecules (2 mol of NO₂ instead of 1 mol of N₂O₄).',
+heat:'Increasing the temperature favours the forward endothermic reaction. Position of equilibrium shifts right to decrease the temperature by absorbing the extra heat. Kc increases.',
+cool:'Decreasing the temperature favours the backward exothermic reaction. Position of equilibrium shifts left to increase the temperature by producing more heat. Kc decreases.',
+eq:'A catalyst increases the rate of both forward and backward reactions by the same extent. The position of equilibrium does not shift and Kc remains constant.',
+fresh:'A catalyst increases the rate of both forward and backward reactions by the same extent, so it merely increases the rate at which equilibrium is reached. The equilibrium yield and Kc are unchanged.'};
+const VID={pres:'TdlwI4hlEPs',temp:'TdlwI4hlEPs'};
+let cur='conc',opt='addB',mag=2,tp=0,play=true,sc=null,P=[],last=0,box={x:10,y:10,w:300,h:230};
+function build(f,o,m,withEv){
+ let nA=4,nB=4,kf=KF,kr=KR,V=1,V1=1,t0=T0;
+ if(f==='cat'&&o==='fresh'){nA=8;nB=0;t0=0}
+ const ev=()=>{
+  if(f==='conc'){if(o==='addB')nB+=2*m;if(o==='addA')nA+=2*m;if(o==='remB')nB=Math.max(.2,nB-1.2*m);if(o==='remA')nA=Math.max(.2,nA-1.2*m)}
+  if(f==='pres')V1=o==='comp'?1/(1+.5*m):1+.5*m;
+  if(f==='temp'){const s=(o==='heat'?1:-1)*m*.6;kf=KF*Math.pow(2,s);kr=KR*Math.pow(1.3,s)}
+  if(f==='cat'){const k=1+1.5*m;kf=KF*k;kr=KR*k}};
+ const out=[];let done=false,vs=1,t=0;
+ for(let i=0;i<=Math.round(T/.05);i++){
+  t=i*.05;
+  for(let j=0;j<Math.round(.05/DT);j++){
+   const tt=t+j*DT;
+   if(withEv&&!done&&tt>=t0){ev();done=true}
+   const x=withEv&&done?Math.min(1,(tt-t0)/.8):0;const e=x*x*(3-2*x);V=1+(V1-1)*e;
+   const a=nA/V,b=nB/V,d=V*(-kf*a+kr*b*b);nA+=d*DT;nB-=2*d*DT}
+  const a=nA/V,b=nB/V;out.push({t,a,b,V,f:kf*a,r:kr*b*b,kf,kr,nA,nB})}
+ return out}
+function setup(){
+ sc=build(cur,opt,mag,true);sc.ghost=cur==='cat'&&opt==='fresh'?build(cur,opt,mag,false):null;
+ const pre=sc[Math.round((cur==='cat'&&opt==='fresh'?0:T0-.05)/.05)],end=sc[sc.length-1];
+ sc.pre=pre;sc.end=end;sc.kc0=pre.kf/pre.kr;sc.kc1=end.kf/end.kr;
+ sc.ymax=Math.ceil(Math.max(...sc.map(s=>Math.max(s.a,s.b)),...(sc.ghost?sc.ghost.map(s=>Math.max(s.a,s.b)):[0]))*1.1);
+ sc.rmax=Math.ceil(Math.max(...sc.map(s=>Math.max(s.f,s.r)))*1.15*2)/2;
+ tp=0;P=[];syncP(true);info()}
+function info(){
+ const bv=cur==='cat'&&opt==='fresh'?'':'';
+ $('fph').textContent=PH[opt];
+ $('fkc').innerHTML=FAC[cur].kc;
+ $('fl').innerHTML='<b class="t">💡 Learning points</b><ul>'+FAC[cur].learn.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+ const v=VID[cur];$('fvid').innerHTML=v?'<h3>Video</h3><div class="ytc"><div style="font-size:2.2em">▶</div><a href="https://www.youtube.com/watch?v='+v+'" target="_blank" rel="noopener noreferrer">Watch on YouTube (opens a new tab)</a></div><small>NO₂/N₂O₄ demonstration (syringe and temperature). Requires internet.</small>':'';
+}
+function cnt(t){return P.reduce((n,p)=>n+(p.t===t?1:0),0)}
+function mk(t){return{t:t,x:box.x+rnd(15,box.w-15),y:box.y+rnd(15,box.h-15),vx:rnd(-.6,.6)*1.5,vy:rnd(-.6,.6)*1.5}}
+function cur_s(){const i=Math.min(sc.length-1,Math.max(0,Math.round(tp/.05)));return sc[i]}
+function syncP(all){const s=cur_s();const tA=Math.round(s.nA*SC),tB=Math.round(s.nB*SC);
+ for(const [t,tg] of [['A',tA],['B',tB]]){let c=cnt(t),k=0;while(c!==tg&&(all||k<2)){if(c<tg){P.push(mk(t));c++}else{const ix=P.map((p,i)=>p.t===t?i:-1).filter(i=>i>=0);P.splice(ix[Math.floor(Math.random()*ix.length)],1);c--}k++}}}
+function stepP(){const s=cur_s();box.w=Math.round(300*s.V);
+ P.forEach(p=>{p.x+=p.vx*.6;p.y+=p.vy*.6;if(p.x<box.x+9){p.x=box.x+9;p.vx=Math.abs(p.vx)}if(p.x>box.x+box.w-9){p.x=box.x+box.w-9;p.vx=-Math.abs(p.vx)}if(p.y<box.y+9){p.y=box.y+9;p.vy=Math.abs(p.vy)}if(p.y>box.y+box.h-9){p.y=box.y+box.h-9;p.vy=-Math.abs(p.vy)}})}
+function drawBox(g){
+ const s=cur_s();g.clearRect(0,0,800,250);
+ g.fillStyle='rgba(139,69,19,'+(0.04+0.45*Math.min(1,s.b/9))+')';g.fillRect(box.x,box.y,box.w,box.h);
+ g.strokeStyle='#14263a';g.lineWidth=3;g.strokeRect(box.x,box.y,box.w,box.h);
+ if(cur==='pres'){g.fillStyle='#14263a';g.fillRect(box.x+box.w,box.y+8,10,box.h-16);g.fillRect(box.x+box.w+10,box.y+box.h/2-5,50,10)}
+ if(cur==='temp'){const hot=tp>=T0?(opt==='heat'):null;g.font='bold 26px sans-serif';g.fillStyle=hot===null?'#888':hot?'#e4572e':'#1565c0';g.fillText(hot===null?'':hot?'🔥 heated':'🧊 cooled',box.x+box.w+20,50)}
+ if(cur==='cat'&&(tp>=sc.pre.t+ (opt==='fresh'?0:0))&&(tp>=(opt==='fresh'?0:T0))){g.font='bold 20px sans-serif';g.fillStyle='#8a5a00';g.fillText('catalyst present',box.x+box.w+20,50)}
+ P.forEach(p=>{if(p.t==='A'){g.fillStyle='#b8c7d1';g.strokeStyle='#5b7385';g.lineWidth=2;[-5,5].forEach(o=>{g.beginPath();g.arc(p.x+o,p.y,7,0,6.283);g.fill();g.stroke()})}else{g.fillStyle='#8b4513';g.strokeStyle='#5a2d0c';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y,7,0,6.283);g.fill();g.stroke()}});
+ g.fillStyle='#14263a';g.font='bold 17px sans-serif';g.fillText('N₂O₄ (colourless) particles: '+cnt('A')+'    NO₂ (brown) particles: '+cnt('B'),10,246)}
+function graph(ctx,W,H,ser,ymax,title,ghost){
+ const L=60,R=12,Tp=36,B=40,pw=W-L-R,ph=H-Tp-B;ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='#14263a';ctx.font='bold 17px sans-serif';ctx.textAlign='left';ctx.fillText(title,L,22);ctx.font='13px sans-serif';ctx.textAlign='right';
+ for(let i=0;i<=5;i++){const y=Tp+ph-ph*i/5;ctx.strokeStyle='#e1e8ee';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(L+pw,y);ctx.stroke();ctx.fillStyle='#555';ctx.fillText((ymax*i/5).toFixed(ymax<6?1:0),L-6,y+4)}
+ ctx.strokeStyle='#666';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(L,Tp);ctx.lineTo(L,Tp+ph);ctx.lineTo(L+pw,Tp+ph);ctx.stroke();ctx.fillStyle='#333';ctx.fillText('time →',L+pw,H-8);
+ const n=Math.round(tp/.05);
+ const line=(arr,k,col,dash,w)=>{ctx.setLineDash(dash);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();for(let i=0;i<=n&&i<arr.length;i++){const x=L+arr[i].t/T*pw,y=Tp+ph-Math.min(arr[i][k],ymax)/ymax*ph;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.setLineDash([])};
+ if(ghost)line(ghost,'b','#999',[6,5],2.5);
+ ser.forEach((s,i)=>{line(sc,s.k,s.c,[],3.5);ctx.fillStyle=s.c;ctx.font='bold 14px sans-serif';ctx.textAlign='right';ctx.fillText(s.l,L+pw-4,Tp+16+i*18)});
+ if(ghost){ctx.fillStyle='#777';ctx.font='13px sans-serif';ctx.fillText('dashed: [NO₂] without catalyst',L+pw-4,Tp+16+ser.length*18)}
+ if(!(cur==='cat'&&opt==='fresh')){const x=L+T0/T*pw;ctx.strokeStyle='#bbb';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x,Tp);ctx.lineTo(x,Tp+ph);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#888';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('change made',x,Tp+ph+14)}}
+function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+ if($('tf').classList.contains('on')&&sc){
+  if(play){tp=Math.min(T,tp+dt*T/DUR);if(tp>=T){play=false;$('fplay').textContent='▶ Play'}$('fscr').value=tp/T*1000}
+  stepP();syncP(false);drawBox(g0);
+  graph(g1,500,330,[{k:'f',c:'#0f8b8d',l:'forward rate'},{k:'r',c:'#e4572e',l:'backward rate'}],sc.rmax,'Rate–time graph');
+  graph(g2,500,330,[{k:'b',c:'#8b4513',l:'[NO₂]'},{k:'a',c:'#5b7385',l:'[N₂O₄]'}],sc.ymax,'Concentration–time graph',sc.ghost);
+  const s=cur_s(),q=s.b*s.b/s.a;
+  $('fq').textContent=q.toFixed(2);$('fk0').textContent=sc.kc0.toFixed(2);
+  const fin=tp>=T-.01;$('fk1').textContent=fin?sc.kc1.toFixed(2):'…';
+  $('fk1').className='pill'+(fin&&Math.abs(sc.kc1-sc.kc0)>.05?' ch':'');
+  const eqnow=Math.abs(s.f-s.r)<.04*Math.max(s.f,s.r,.01);
+  let m;if(tp<T0&&!(cur==='cat'&&opt==='fresh'))m='Dynamic equilibrium: forward rate = backward rate.';else if(eqnow)m='Dynamic equilibrium: forward rate = backward rate. Concentrations are constant.';else m=s.f>s.r?'Forward rate > backward rate: net change towards NO₂.':'Backward rate > forward rate: net change towards N₂O₄.';
+  if($('fst').textContent!==m)$('fst').textContent=m}
+ requestAnimationFrame(frame)}
+let g0,g1,g2;
+function pick(f){cur=f;opt=FAC[f].opts[0][0];mag=2;$('fmag').value=2;$('fmagl').textContent=FAC[f].amt;drawNav();setup();play=true;$('fplay').textContent='⏸ Pause'}
+function drawNav(){const n=$('fnav');n.innerHTML='';Object.keys(FAC).forEach(k=>{const b=document.createElement('button');b.className='btn'+(k===cur?'':' ghost');b.textContent=FAC[k].n;b.onclick=()=>pick(k);n.appendChild(b)});
+ const o=$('fopt');o.innerHTML='';FAC[cur].opts.forEach(x=>{const b=document.createElement('button');b.className='btn'+(x[0]===opt?' alt':' ghost');b.textContent=x[1];b.onclick=()=>{opt=x[0];drawNav();setup();play=true;$('fplay').textContent='⏸ Pause'};o.appendChild(b)})}
+$('fpan').innerHTML='<div class="card"><div class="row"><b id="fopt0">Choose the disturbance:</b></div><div id="fopt"></div><div class="row" style="margin-top:6px"><b id="fmagl">Amount</b><input type="range" id="fmag" min="1" max="3" step="1" value="2" style="max-width:260px"><button class="btn" id="fplay">⏸ Pause</button><button class="btn alt" id="frep">↺ Replay</button></div>'
+ +'<canvas id="fcv" width="800" height="250" style="width:100%;height:auto;margin-top:8px"></canvas><div class="row" style="margin:6px 0"><b>Time</b><input type="range" id="fscr" min="0" max="1000" value="0" style="flex:1"></div><div class="fb" id="fst" data-nm="1" style="min-height:1.6em"></div></div>'
+ +'<div class="grid"><div class="card"><canvas id="fg1" width="500" height="330" style="width:100%;height:auto"></canvas></div><div class="card"><canvas id="fg2" width="500" height="330" style="width:100%;height:auto"></canvas></div></div>'
+ +'<div class="card"><h3>Standard phrase to use in your answer</h3><div id="fph" class="eq" style="font-family:inherit;font-size:1.05em"></div>'
+ +'<h3>What happens to $K_c$?</h3><p id="fkc"></p><p>$K_c$ at the old equilibrium: <span class="pill" id="fk0" data-nm="1"></span> &nbsp; $K_c$ at the new equilibrium: <span class="pill" id="fk1" data-nm="1"></span> &nbsp; <small>value of $\\dfrac{[\\ce{NO2}]^2}{[\\ce{N2O4}]}$ right now: <b id="fq" data-nm="1"></b></small></p></div>'
+ +'<div class="card" id="fvid"></div><div class="learn" id="fl"></div>';
+const st=document.createElement('style');st.textContent='#fk1.ch{background:#ffe3d6;color:#c2410c}';document.head.appendChild(st);
+g0=$('fcv').getContext('2d');g1=$('fg1').getContext('2d');g2=$('fg2').getContext('2d');
+$('fmag').oninput=function(){mag=+this.value;setup();play=true;$('fplay').textContent='⏸ Pause'};
+$('fplay').onclick=function(){if(tp>=T){tp=0;P=[];syncP(true)}play=!play;this.textContent=play?'⏸ Pause':'▶ Play'};
+$('frep').onclick=()=>{setup();play=true;$('fplay').textContent='⏸ Pause'};
+$('fscr').oninput=function(){play=false;$('fplay').textContent='▶ Play';tp=this.value/1000*T;syncP(true)};
+pick('conc');requestAnimationFrame(frame);
+window.__fac={build:build,set:(f,o,m)=>{cur=f;opt=o;mag=m;setup()},get:()=>sc};
+})()}catch(e){console.error('factors',e)}
+/* ===== FILL IN THE BLANKS ===== */
+try{(function(){
+const FB=[
+['Reversible reaction','A reversible reaction is one in which the reaction can occur in {{both directions}}, i.e. forward and backward.'],
+['Dynamic equilibrium','Dynamic equilibrium occurs when the rate of the {{forward}} reaction equals the rate of the {{backward|reverse}} reaction, such that there is {{no net change}} in the {{concentration}} of the reactants and products in a {{closed}} system.'],
+['Equilibrium constant','$K_c$ is the ratio of the concentrations of the {{products}} to the concentrations of the {{reactants}}, raised to the powers of their {{stoichiometric coefficients|coefficients}} in a balanced chemical equation.'],
+['Titration at equilibrium','The mixture was titrated quickly so that the position of equilibrium does not {{shift|change}} significantly to produce more acid.'],
+['Catalyst: rate','A catalyst {{increases}} the rate of both forward and backward reactions by the {{same}} extent, thus it merely increases the rate at which {{equilibrium}} is reached.'],
+['Catalyst: position and $K_c$','A catalyst has no effect on the {{position}} of equilibrium. The value of $K_c$ remains constant as $K_c$ is {{temperature}} dependent and there is no change in temperature.'],
+['Catalyst: activation energy','A catalyst lowers the {{activation energy|Ea}} of a reaction by providing an {{alternative pathway|alternative route|alternative reaction pathway}} with a lower $E_a$.'],
+['Le Chatelier\'s principle','If a change is made to a system at equilibrium, the position of equilibrium shifts to {{oppose|counteract}} the change.'],
+['Concentration: adding a species','$\\ce{2CrO4^{2-} + 2H+ <=> Cr2O7^{2-} + H2O}$. Adding $\\ce{Na2CrO4(s)}$ results in an {{increase}} in $[\\ce{CrO4^{2-}}]$. Position of equilibrium will shift {{right}} to {{reduce|decrease}} $[\\ce{CrO4^{2-}}]$.'],
+['Concentration: removing a species','Adding drops of concentrated $\\ce{OH-}$ results in a {{decrease}} in $[\\ce{H+}]$. Position of equilibrium will shift {{left}} to {{increase}} the $[\\ce{H+}]$.'],
+['Dilution','Adding water results in a decrease in the concentrations of {{all}} aqueous ions. Position of equilibrium will shift {{left}} to produce {{more}} aqueous ions, because there are more aqueous species on the left side of the equation.'],
+['Pressure','For $\\ce{2NO2(g) <=> N2O4(g)}$, increasing the pressure shifts the position of equilibrium to the {{right}} in order to {{decrease|reduce}} the pressure by producing {{fewer}} gas molecules.'],
+['Temperature: cooling','$\\ce{2NO2(g) <=> N2O4(g)}$, $\\Delta H = -58\\ \\mathrm{kJ\\ mol^{-1}}$. Lowering the temperature favours the {{forward}} {{exothermic}} reaction. The equilibrium position will shift to the right in order to increase the temperature by producing more {{heat}}.'],
+['Temperature: heating','Increasing the temperature favours the backward {{endothermic}} reaction, shifting the equilibrium position to the {{left}} to decrease the temperature by {{absorbing}} the extra heat. The value of $K_c$ will {{decrease}} for an exothermic forward reaction.'],
+['Deducing the sign of $\\Delta H$','When $T$ increases, $K_c$ decreases. This shows that the position of equilibrium has shifted to the left to favour the endothermic reaction. Therefore, the forward reaction is {{exothermic}} and $\\Delta H$ is {{negative}}.'],
+['Adding an inert gas (constant volume)','Adding He at constant volume leaves the {{concentrations}} of all the gases unchanged. Since the reaction system does not undergo any change in pressure, the position of equilibrium {{remains unchanged|does not change|is unchanged}}.'],
+['Adding an inert gas (constant pressure)','Adding He at constant pressure increases the volume, so the concentrations of all gases {{decrease}}. For $\\ce{2NO2(g) <=> N2O4(g)}$, the position of equilibrium shifts to the {{left}} in order to increase the concentrations by producing {{more}} gas molecules.'],
+['Heterogeneous systems','In $\\ce{CaCO3(s) <=> CaO(s) + CO2(g)}$, the concentration of a pure {{solid}} is constant, so it is left out of $K_c$.']];
+const STOP=new Set(['to','the','a','an','shifts','shift','is','are']);
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+const strip=s=>{const w=norm(s).split(' ').filter(x=>!STOP.has(x));return w.length?w.join(' '):norm(s)};
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];}for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+function ok(inp,alts){const u=strip(inp);if(!u)return false;return alts.some(a=>{const v=strip(a);if(u===v)return true;const tol=v.length<=4?0:v.length<=8?1:v.length<=16?2:3;return lev(u,v)<=tol})}
+const W=document.getElementById('fbwrap');const state=[];
+FB.forEach((it,i)=>{const alts=[];let html=it[1].replace(/\{\{([^}]*)\}\}/g,(m,x)=>{const a=x.split('|');alts.push(a);return '<input class="blank" data-i="'+i+'" data-b="'+(alts.length-1)+'" style="width:'+Math.max(6,a[0].length*0.75+2)+'em" autocomplete="off" autocapitalize="off" spellcheck="false">'});
+ const c=document.createElement('div');c.className='card';c.innerHTML='<span class="pill">'+(i+1)+'</span> <b>'+it[0]+'</b><p class="fbs">'+html+'</p><button class="btn">Check</button><button class="btn ghost">Show answer</button><span class="fb"></span>';
+ W.appendChild(c);const inputs=[...c.querySelectorAll('input')],fbk=c.querySelector('.fb'),[bc,bs]=c.querySelectorAll('button');
+ const S={alts:alts,inputs:inputs,good:inputs.map(()=>false),shown:false};state.push(S);
+ const check=()=>{let all=true;inputs.forEach((x,k)=>{const g=ok(x.value,alts[k]);S.good[k]=g||S.good[k]&&S.shown;x.classList.toggle('good1',g);x.classList.toggle('bad1',!g&&x.value.trim()!=='');if(!g)all=false});
+  fbk.className='fb '+(all?'good':'badc');fbk.textContent=all?' ✔ Complete':' ✘ Not yet. Check the highlighted blanks or press Show answer.';S.done=all;tally()};
+ bc.onclick=check;inputs.forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')check()}));
+ bs.onclick=()=>{inputs.forEach((x,k)=>{x.value=alts[k][0];x.classList.remove('bad1');x.classList.add('shown1')});S.shown=true;S.done=false;fbk.className='fb';fbk.textContent=' Answer shown (not counted).';tally()}});
+function tally(){let tb=0,cb=0,cs=0;state.forEach(S=>{tb+=S.inputs.length;if(!S.shown){S.inputs.forEach((x,k)=>{if(ok(x.value,S.alts[k]))cb++})}if(S.done&&!S.shown)cs++});
+ document.getElementById('fbtally').textContent='Blanks correct: '+cb+' / '+tb;document.getElementById('fbitems').textContent='Sentences complete: '+cs+' / '+state.length}
+document.getElementById('fbreset').onclick=()=>{state.forEach((S,i)=>{S.inputs.forEach(x=>{x.value='';x.className='blank'});S.shown=false;S.done=false;W.children[i].querySelector('.fb').textContent=''});tally()};
+tally();
+const sty=document.createElement('style');sty.textContent='.blank{font:inherit;font-weight:600;color:#0a6163;border:0;border-bottom:3px solid var(--teal);background:#eef6f7;text-align:center;border-radius:4px 4px 0 0;padding:0 4px;margin:0 2px}.blank.good1{background:#d6f3e2;border-color:#1e9e5a}.blank.bad1{background:#fde0e0;border-color:#d33f3f}.blank.shown1{background:#fff3cf;border-color:#f2b134}.fbs{line-height:2.2}';document.head.appendChild(sty);
+})()}catch(e){console.error('fill',e)}
+/* ===== QUIZ ===== */
+const QZ=[
+{s:1,m:0,q:'Which statement correctly describes a system in dynamic equilibrium?',o:['Both the forward and backward reactions have stopped','The rate of the forward reaction equals the rate of the backward reaction, so there is no net change in concentration','The concentrations of reactants and products are equal','Only the forward reaction continues'],c:[1],e:'At dynamic equilibrium both reactions continue at equal rates. The concentrations are constant, but not necessarily equal.'},
+{s:2,m:1,q:'A reversible reaction is in dynamic equilibrium in a closed system. Which statements are correct?',o:['Macroscopic properties such as colour stay constant','The forward and backward reactions are still taking place','The concentrations of reactants and products are equal','The rate of the forward reaction equals the rate of the backward reaction'],c:[0,1,3],e:'Rates are equal and concentrations are constant, but the concentrations need not be equal. The reactions have not stopped (dynamic).'},
+{s:3,m:1,q:R`At 30 °C, $K_c$ = 4.00 for $\ce{CH3COOH(l) + CH3CH2OH(l) <=> CH3COOCH2CH3(l) + H2O(l)}$. Which statements are correct at the same temperature?`,o:[R`For $\ce{2CH3COOH + 2CH3CH2OH <=> 2CH3COOCH2CH3 + 2H2O}$, $K_c$ = 8.00`,R`For the reverse reaction, $K_c$ = 0.25`,R`For $\ce{½CH3COOH + ½CH3CH2OH <=> ½CH3COOCH2CH3 + ½H2O}$, $K_c$ = 2.00`,R`For $\ce{2CH3COOH + 2CH3CH2OH <=> 2CH3COOCH2CH3 + 2H2O}$, $K_c$ = 16.0`],c:[1,2,3],e:'Doubling the equation squares $K_c$ (4.00² = 16.0). Halving takes the square root (2.00). Reversing takes the reciprocal (1/4.00 = 0.25).'},
+{s:2,m:1,q:R`For $\ce{N2O4(g) <=> 2NO2(g)}$, which changes do NOT change the value of $K_c$?`,o:['Adding a catalyst','Compressing the gas to a smaller volume','Adding more $\\ce{NO2}$','Raising the temperature'],c:[0,1,2],e:'Only a change in temperature changes $K_c$. A catalyst, a pressure change and a concentration change do not.'},
+{s:3,m:0,q:R`For $\ce{Hb(aq) + 4O2(aq) <=> Hb(O2)4(aq)}$, which is the correct $K_c$ expression?`,o:[R`$\dfrac{[\ce{Hb(O2)4}]}{[\ce{Hb}][\ce{O2}]^{4}}$`,R`$\dfrac{[\ce{Hb(O2)4}]}{[\ce{Hb}][\ce{O2}]}$`,R`$\dfrac{[\ce{Hb}][\ce{O2}]^{4}}{[\ce{Hb(O2)4}]}$`,R`$\dfrac{[\ce{Hb(O2)4}]^{4}}{[\ce{Hb}][\ce{O2}]}$`],c:[0],e:'Products on top, reactants below, and each concentration is raised to the power of its coefficient. The units are $\\mathrm{mol^{-4}\\ dm^{12}}$.'},
+{s:3,m:0,q:R`For $\ce{2SO2(g) + O2(g) <=> 2SO3(g)}$, the equilibrium concentrations are $[\ce{SO2}]$ = 0.10, $[\ce{O2}]$ = 0.55 and $[\ce{SO3}]$ = 1.90 $\mathrm{mol\ dm^{-3}}$. What is $K_c$?`,o:[R`656 $\mathrm{mol^{-1}\ dm^{3}}$`,R`35 $\mathrm{mol^{-1}\ dm^{3}}$`,R`6.56 $\mathrm{mol^{-1}\ dm^{3}}$`,R`656 $\mathrm{mol\ dm^{-3}}$`],c:[0],e:R`$K_c = \dfrac{1.90^2}{0.10^2 \times 0.55} = 656$. The units are $\dfrac{(\mathrm{mol\ dm^{-3}})^2}{(\mathrm{mol\ dm^{-3}})^3} = \mathrm{mol^{-1}\ dm^{3}}$.`},
+{s:4,m:1,q:R`The forward reaction in $\ce{2SO2(g) + O2(g) <=> 2SO3(g)}$ is exothermic ($\Delta H = -197\ \mathrm{kJ\ mol^{-1}}$). The temperature is raised from 450 °C to 800 °C. Which statements are correct?`,o:['The equilibrium yield of $\\ce{SO3}$ decreases','The position of equilibrium shifts left, favouring the backward endothermic reaction','The value of $K_c$ decreases','The value of $K_c$ increases'],c:[0,1,2],e:'Heating favours the endothermic (backward) direction, so the position shifts left, the yield falls and $K_c$ decreases.'},
+{s:4,m:0,q:R`In $\ce{2CrO4^{2-}(aq) + 2H+(aq) <=> Cr2O7^{2-}(aq) + H2O(l)}$ (yellow ⇌ orange), water is added. What happens, and why?`,o:['The position shifts right because water is a product','The position shifts left, because concentrations of the aqueous species on the left decrease more than those on the right (more aqueous species on the left)','There is no shift, because water is a liquid','The position shifts right and $K_c$ increases'],c:[1],e:'Dilution lowers all aqueous concentrations. The position shifts left to produce more aqueous ions. $K_c$ is unchanged.'}];
+let qi=0,qa=[],qsub=false;
+function stars(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
+function qshow(){const d=document.getElementById('qz');
+ if(qi>=QZ.length){let sc=0;const rv=QZ.map((q,i)=>{const a=qa[i]||[];const good=a.length===q.c.length&&q.c.every(x=>a.includes(x));if(good)sc++;
+  return '<div class="card" style="border-left:6px solid '+(good?'#1e9e5a':'#d33f3f')+'"><b>Q'+(i+1)+' <span style="color:#c98a00">'+stars(q.s)+'</span> '+(good?'✔':'✘')+'</b><p>'+q.q+'</p><p>Your answer: '+(a.length?a.map(x=>'<span class="pill">'+String.fromCharCode(65+x)+'</span>').join(' '):'none')+' &nbsp; Correct: '+q.c.map(x=>'<span class="pill" style="background:#d6f3e2">'+String.fromCharCode(65+x)+'</span>').join(' ')+'</p><p>'+q.e+'</p></div>'}).join('');
+  d.innerHTML='<h3>Total score: '+sc+' / '+QZ.length+'</h3><button class="btn" onclick="qi=0;qa=[];qshow()">Try again</button><h3>Review</h3>'+rv;return}
+ const q=QZ[qi];qsub=false;const sel=[];
+ d.innerHTML='<div class="row"><span class="pill">Question '+(qi+1)+' of '+QZ.length+'</span><span>Difficulty: <b style="color:#c98a00;letter-spacing:2px" title="'+q.s+' out of 5">'+stars(q.s)+'</b></span></div><h3>'+q.q+'</h3><p class="pill" style="background:#fff3cf;color:#8a5a00">'+(q.m?'Select ALL that apply ('+q.c.length+' correct)':'Select ONE answer')+'</p>'
+  +q.o.map((o,i)=>'<div><button class="btn ghost opt" style="width:100%;text-align:left" data-i="'+i+'"><b>'+String.fromCharCode(65+i)+'.</b> '+o+'</button></div>').join('')+'<div class="row"><button class="btn" id="qsub">Submit</button></div><div class="fb" id="qf"></div>';
+ const bs=[...d.querySelectorAll('button.opt')];
+ bs.forEach(b=>b.onclick=()=>{if(qsub)return;const i=+b.dataset.i;if(q.m){const k=sel.indexOf(i);k>=0?sel.splice(k,1):sel.push(i)}else{sel.length=0;sel.push(i)}bs.forEach((x,j)=>{const on=sel.includes(j);x.style.outline=on?'3px solid #0f8b8d':'none';x.style.background=on?'#dff3f3':''})});
+ document.getElementById('qsub').onclick=function(){if(qsub)return;if(!sel.length){document.getElementById('qf').textContent='Choose an answer first.';return}qsub=true;qa[qi]=sel.slice();const good=sel.length===q.c.length&&q.c.every(x=>sel.includes(x));
+  bs.forEach((x,j)=>{x.disabled=true;x.style.outline='none';if(q.c.includes(j)){x.style.background='#1e9e5a';x.style.color='#fff'}else if(sel.includes(j)){x.style.background='#d33f3f';x.style.color='#fff'}});
+  this.style.display='none';const f=document.getElementById('qf');f.className='fb '+(good?'good':'badc');f.innerHTML=(good?'✔ Correct. ':'✘ Not quite (all-or-nothing marking). ')+q.e+'<br><button class="btn" onclick="qi++;qshow()">'+(qi===QZ.length-1?'See score →':'Next →')+'</button>'}}
+qshow();initNav();
+
+
+</script><script>
+(function(){
+const OPT={delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false,ignoredTags:["script","style","textarea","code","canvas"]};
+let busy=false,timer=null;
+function run(){ if(typeof renderMathInElement!=="function")return; busy=true; try{renderMathInElement(document.body,OPT)}catch(e){} setTimeout(()=>{busy=false},0)}
+run();
+new MutationObserver(ms=>{ if(busy)return; if(ms.every(m=>{const n=m.target.nodeType===1?m.target:m.target.parentElement;return n&&n.closest&&n.closest('[data-nm]')}))return; clearTimeout(timer); timer=setTimeout(run,30)}).observe(document.body,{childList:true,subtree:true,characterData:true});
+window.addEventListener('load',run);
+})();
+</script></body></html>
